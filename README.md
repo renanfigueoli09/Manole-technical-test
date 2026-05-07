@@ -4,23 +4,6 @@ Aplicação de gerenciamento de tarefas com **NestJS** (backend), **Next.js** (f
 
 ---
 
-## Índice
-
-- [Visão Geral](#visão-geral)
-- [Stack Tecnológica](#stack-tecnológica)
-- [Como Rodar o Projeto](#como-rodar-o-projeto)
-- [Estrutura do Projeto](#estrutura-do-projeto)
-- [Endpoints da API](#endpoints-da-api)
-- [Autenticação JWT](#autenticação-jwt)
-- [Testes](#testes)
-- [Docker](#docker)
-- [CI/CD](#cicd)
-- [Decisões Técnicas](#decisões-técnicas)
-- [Respostas Conceituais](#respostas-conceituais)
-- [O que Melhoraria com Mais Tempo](#o-que-melhoraria-com-mais-tempo)
-
----
-
 ## Visão Geral
 
 | Serviço   | Tecnologia              | Porta |
