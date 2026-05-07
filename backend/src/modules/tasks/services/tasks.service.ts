@@ -1,13 +1,10 @@
-import {
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { CreateTaskDto } from './dto/create-task.dto';
-import { QueryTaskDto } from './dto/query-task.dto';
-import { UpdateTaskDto } from './dto/update-task.dto';
-import { Task } from './entity/task.entity';
+import { CreateTaskDto } from '../dto/create-task.dto';
+import { QueryTaskDto } from '../dto/query-task.dto';
+import { UpdateTaskDto } from '../dto/update-task.dto';
+import { Task } from '../entity/task.entity';
 
 export interface PaginatedResult<T> {
   data: T[];

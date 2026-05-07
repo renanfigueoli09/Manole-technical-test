@@ -13,7 +13,6 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
-  ApiBearerAuth,
   ApiCreatedResponse,
   ApiNoContentResponse,
   ApiNotFoundResponse,
@@ -23,10 +22,10 @@ import {
   ApiUnauthorizedResponse,
   ApiOAuth2,
 } from '@nestjs/swagger';
-import { CreateTaskDto } from './dto/create-task.dto';
-import { QueryTaskDto } from './dto/query-task.dto';
-import { UpdateTaskDto } from './dto/update-task.dto';
-import { TasksService } from './tasks.service';
+import { CreateTaskDto } from '../dto/create-task.dto';
+import { QueryTaskDto } from '../dto/query-task.dto';
+import { UpdateTaskDto } from '../dto/update-task.dto';
+import { TasksService } from '../services/tasks.service';
 import { AuthGuard } from '@nestjs/passport';
 @ApiTags('tasks')
 @UseGuards(AuthGuard('jwt'))

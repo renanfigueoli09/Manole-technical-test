@@ -2,8 +2,8 @@ import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { QueryTaskDto } from './dto/query-task.dto';
-import { Task, TaskStatus } from './entity/task.entity';
+import { QueryTaskDto } from '../dto/query-task.dto';
+import { Task, TaskStatus } from '../entity/task.entity';
 import { TasksService } from './tasks.service';
 
 // Mock factory para o repositório TypeORM
@@ -68,8 +68,6 @@ describe('TasksService', () => {
     expect(service).toBeDefined();
   });
 
-  // ─── CREATE ────────────────────────────────────────────────────────────────
-
   describe('create()', () => {
     it('deve criar uma tarefa com sucesso', async () => {
       const createDto = {
@@ -116,8 +114,6 @@ describe('TasksService', () => {
       expect(result.status).toBe(TaskStatus.PENDENTE);
     });
   });
-
-  // ─── FIND ALL ──────────────────────────────────────────────────────────────
 
   describe('findAll()', () => {
     const buildMockQueryBuilder = (tasks: Task[], total: number) => ({
@@ -195,8 +191,6 @@ describe('TasksService', () => {
     });
   });
 
-  // ─── FIND ONE ──────────────────────────────────────────────────────────────
-
   describe('findOne()', () => {
     it('deve retornar uma tarefa pelo ID', async () => {
       repository.findOne.mockResolvedValue(mockTask);
@@ -220,8 +214,6 @@ describe('TasksService', () => {
       );
     });
   });
-
-  // ─── UPDATE ────────────────────────────────────────────────────────────────
 
   describe('update()', () => {
     it('deve atualizar uma tarefa com sucesso', async () => {
@@ -258,8 +250,6 @@ describe('TasksService', () => {
       expect(result.status).toBe(mockTask.status); // status não mudou
     });
   });
-
-  // ─── REMOVE ────────────────────────────────────────────────────────────────
 
   describe('remove()', () => {
     it('deve remover uma tarefa com sucesso', async () => {

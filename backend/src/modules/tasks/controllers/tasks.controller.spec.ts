@@ -1,9 +1,9 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { QueryTaskDto } from './dto/query-task.dto';
-import { Task, TaskStatus } from './entity/task.entity';
+import { QueryTaskDto } from '../dto/query-task.dto';
+import { Task, TaskStatus } from '../entity/task.entity';
 import { TasksController } from './tasks.controller';
-import { PaginatedResult, TasksService } from './tasks.service';
+import { PaginatedResult, TasksService } from '../services/tasks.service';
 
 const mockTasksService = {
   create: jest.fn(),
@@ -36,9 +36,7 @@ describe('TasksController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [TasksController],
-      providers: [
-        { provide: TasksService, useValue: mockTasksService },
-      ],
+      providers: [{ provide: TasksService, useValue: mockTasksService }],
     }).compile();
 
     controller = module.get<TasksController>(TasksController);
@@ -74,7 +72,11 @@ describe('TasksController', () => {
     });
 
     it('deve passar filtro de status para o service', async () => {
-      const query: QueryTaskDto = { status: TaskStatus.PENDENTE, page: 1, limit: 10 };
+      const query: QueryTaskDto = {
+        status: TaskStatus.PENDENTE,
+        page: 1,
+        limit: 10,
+      };
       mockTasksService.findAll.mockResolvedValue(mockPaginatedResult);
 
       await controller.findAll(query);
@@ -98,7 +100,9 @@ describe('TasksController', () => {
     it('deve propagar NotFoundException do service', async () => {
       mockTasksService.findOne.mockRejectedValue(new NotFoundException());
 
-      await expect(controller.findOne('id-invalido')).rejects.toThrow(NotFoundException);
+      await expect(controller.findOne('id-invalido')).rejects.toThrow(
+        NotFoundException,
+      );
     });
   });
 

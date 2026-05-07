@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Task } from './entity/task.entity';
-import { TasksController } from './tasks.controller';
-import { TasksService } from './tasks.service';
+import { TasksController } from './controllers/tasks.controller';
+import { TasksService } from './services/tasks.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Task])],
