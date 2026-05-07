@@ -1,0 +1,12 @@
+node_modules
+.next
+coverage
+.env
+.env.*
+!.env.example
+*.test.ts
+*.test.tsx
+__tests__
+README.md
+.git
+.gitignore
